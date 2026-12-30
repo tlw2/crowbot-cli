@@ -91,7 +91,7 @@ path = "/api/signup"
 [endpoints.latest_release]
 origin = "releases"
 method = "GET"
-path = "/repos/emlinhax/crowbot-cli/releases/latest"
+path = "/repos/tlw2/crowbot-cli/releases/latest"
 
 # Search repositories, code, issues/PRs, commits or users; {kind} is picked by the tool.
 [endpoints.github_search]

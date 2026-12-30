@@ -1,4 +1,7 @@
-# crowbot
+# crowbot — tlw2 fork
+
+This is an independent build, not an official upstream release. Installing it uses the same
+`crowbot` command and settings directory as upstream and switches updates to this fork.
 
 A small terminal coding agent for [crowbot.sh](https://crowbot.sh). One backend, one binary.
 
@@ -8,12 +11,12 @@ Read `AGENTS.md` before changing anything; `NEXT_PLAN.md` tracks the phases.
 
 | Platform | Do |
 |---|---|
-| macOS (Apple silicon), Linux (x86_64) | `curl -fsSL https://github.com/emlinhax/crowbot-cli/releases/latest/download/install.sh \| sh` |
-| Windows (x64, PowerShell) | `irm https://github.com/emlinhax/crowbot-cli/releases/latest/download/install.ps1 \| iex` |
+| macOS (Apple silicon), Linux (x86_64) | `curl -fsSL https://github.com/tlw2/crowbot-cli/releases/latest/download/install.sh \| sh` |
+| Windows (x64, PowerShell) | `irm https://github.com/tlw2/crowbot-cli/releases/latest/download/install.ps1 \| iex` |
 
 The script (`install/`) picks the release file for the machine, checks it against `SHA256SUMS`
 and runs `crowbot install`. By hand: download `crowbot-<target>` from the
-[latest release](https://github.com/emlinhax/crowbot-cli/releases/latest), then
+[latest release](https://github.com/tlw2/crowbot-cli/releases/latest), then
 `chmod +x` it and run `./crowbot install`; on Windows, double-click the `.exe` and it offers to
 install itself. `crowbot install` copies the program to `%LOCALAPPDATA%\Programs\crowbot`
 (Windows) or `~/.local/bin` and puts it on PATH: on Windows directly, with an Apps & Features
@@ -516,17 +519,18 @@ use Cargo offline and require dependencies to be cached. When to run each: AGENT
 
 ## Releases
 
-Pushing `prod` runs `.github/workflows/release.yml`: the CI checks, then a release tagged
-`v<version>-<run>` with one binary per target, `SHA256SUMS`, its signature `SHA256SUMS.minisig`
-and the install scripts, built with that tag (`CROWBOT_RELEASE`) for `--version` and the updater.
-Asset names are fixed, so `releases/latest/download/<asset>` (the Install lines) always serves
-the newest. Adding a target: see `data/release.toml`'s header.
+The fork's `prod` workflow checks all three platforms, builds `v<version>-tlw2.<run>` and
+uploads binaries for local signing. It cannot publish or access a signing key. From the matching
+clean checkout, verify the successful run's SHA and tag, download the three artifacts with
+`gh run download <run-id> -R tlw2/crowbot-cli --dir target/dist --pattern 'crowbot-*'` and
+place just the three binaries directly in `target/dist` (use `--merge` if available). Review
+them before signing. Run `sh install/sign-release.sh <tag> /absolute/path/to/minisign.key`
+locally. Keep the private key outside the checkout and never upload it. Publish only the three
+binaries, the two manifest files and `install/install.sh` and `install/install.ps1` against
+that exact commit. GitHub provides the source archives.
 
-The signature's trusted comment is `crowbot release <tag>`, made with the repository secret
-`MINISIGN_SECRET_KEY`; a release without it fails before building. The public keys are
-`data/release.toml` `[signature] keys`. To change the key: release once with the new public key
-beside the old (still signed by the old), then put the new secret key in place and drop the old
-public key, since crowbots in the field know only the keys they were built with.
+The fork's pinned Minisign public key is `RWSBUDs8Tyf/7uw6d+hTPgLfdWvg4euNspKm5FBgvizepgetGGZPRNIO`.
+The trusted signature comment must be `crowbot release <tag>`.
 
 ## Licence
 

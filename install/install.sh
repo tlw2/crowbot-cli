@@ -1,14 +1,14 @@
 #!/bin/sh
 # Installs crowbot for this user: the newest release's file for this machine, checked against the
 # release's SHA256SUMS, then `crowbot install` (into ~/.local/bin). Run it as
-#   curl -fsSL https://github.com/emlinhax/crowbot-cli/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/tlw2/crowbot-cli/releases/latest/download/install.sh | sh
 # CROWBOT_DOWNLOAD_URL fetches the files from elsewhere instead.
 # CEILING: verifying the release signature needs minisign on the machine; when it is missing the
 # script says so and prints the pinned key (data/release.toml [signature] keys) instead of failing.
 set -eu
 
-base=${CROWBOT_DOWNLOAD_URL:-https://github.com/emlinhax/crowbot-cli/releases/latest/download}
-release_key=RWSNmPrBe2CCfeQes8FVEwo92i2aTq+AFUHjHwv8gMG7Wl4CuSfgXABQ
+base=${CROWBOT_DOWNLOAD_URL:-https://github.com/tlw2/crowbot-cli/releases/latest/download}
+release_key=RWSBUDs8Tyf/7uw6d+hTPgLfdWvg4euNspKm5FBgvizepgetGGZPRNIO
 
 say() { printf 'crowbot: %s\n' "$*" >&2; }
 

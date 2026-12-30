@@ -1,7 +1,6 @@
 //! Whether a release's checksums are crowbot's: a minisign signature by one of the keys in
 //! data/release.toml, whose trusted comment names that release.
-// CEILING: the secret key is a CI secret, so whoever can read the repository's secrets can sign a
-// release. Upgrade: sign on the owner's own machine once CI has built the files.
+// The release workflow builds binaries only. The maintainer signs the manifest locally.
 
 use minisign_verify::{PublicKey, Signature};
 
@@ -99,7 +98,7 @@ mod tests {
         assert!(check(sums.as_bytes(), &old.sign(sums, "v1"), "v1", &both));
     }
 
-    /// Signed by the minisign CLI, as release.yml signs, with the key data/release.toml names.
+    /// Signed locally with the key data/release.toml names.
     #[test]
     fn the_minisign_cli_signs_as_the_updater_reads_with_the_release_key() {
         let fixture = |name: &str| {

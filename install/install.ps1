@@ -1,7 +1,7 @@
 # Installs crowbot for this user on Windows: the newest release's .exe, checked against the
 # release's SHA256SUMS, then `crowbot install` (%LOCALAPPDATA%\Programs\crowbot, the user PATH,
 # Apps & Features). Run it in PowerShell as
-#   irm https://github.com/emlinhax/crowbot-cli/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/tlw2/crowbot-cli/releases/latest/download/install.ps1 | iex
 # CROWBOT_DOWNLOAD_URL fetches the files from elsewhere instead.
 # CEILING: verifying the release signature needs minisign on the machine; when it is missing the
 # script says so and prints the pinned key (data/release.toml [signature] keys) instead of failing.
@@ -17,8 +17,8 @@
         [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
     $base = $env:CROWBOT_DOWNLOAD_URL
-    if (-not $base) { $base = 'https://github.com/emlinhax/crowbot-cli/releases/latest/download' }
-    $releaseKey = 'RWSNmPrBe2CCfeQes8FVEwo92i2aTq+AFUHjHwv8gMG7Wl4CuSfgXABQ'
+    if (-not $base) { $base = 'https://github.com/tlw2/crowbot-cli/releases/latest/download' }
+    $releaseKey = 'RWSBUDs8Tyf/7uw6d+hTPgLfdWvg4euNspKm5FBgvizepgetGGZPRNIO'
 
     # A 32-bit PowerShell on 64-bit Windows names the machine in PROCESSOR_ARCHITEW6432.
     $arch = $env:PROCESSOR_ARCHITEW6432
