@@ -30,9 +30,9 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-          # Each release target builds on its own host (musl in its container below), so this
-          # job's checks cover it.
-          - os: macos-latest
+          # Hosted arm64 jobs repeatedly timed out in the queue. Test natively on Intel
+          # macOS and use Apple's cross toolchain for the Apple Silicon release.
+          - os: macos-15-intel
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
@@ -64,6 +64,8 @@ jobs:
       - run: make build TARGET=${{ matrix.target }}
         env:
           CROWBOT_RELEASE: ${{ inputs.release }}
+      - if: runner.os == 'macOS'
+        run: lipo "target/${{ matrix.target }}/release/crowbot" -verify_arch arm64
       - if: inputs.publish && matrix.target
         uses: ./.github/actions/asset
         with:
