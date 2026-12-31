@@ -50,6 +50,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # macOS defaults to a /var symlink. Tests exercise no-follow I/O and Unix socket paths.
+      - if: runner.os == 'macOS'
+        run: echo 'TMPDIR=/private/tmp' >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup
         with:
           target: ${{ matrix.target }}

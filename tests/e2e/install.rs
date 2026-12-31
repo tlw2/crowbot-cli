@@ -1,5 +1,10 @@
 //! The installer scripts (install/) against a stand-in for a release's downloads, which serves
 //! this build of crowbot under every asset's name.
+#![cfg(any(
+    windows,
+    all(target_os = "linux", target_arch = "x86_64"),
+    all(target_os = "macos", target_arch = "aarch64")
+))]
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -81,10 +86,7 @@ async fn installer(program: &str, args: &[&Path], base: &str, home: &Path) -> st
         .unwrap()
 }
 
-#[cfg(any(
-    all(target_os = "linux", target_arch = "x86_64"),
-    all(target_os = "macos", target_arch = "aarch64")
-))]
+#[cfg(unix)]
 mod sh {
     use super::*;
 
